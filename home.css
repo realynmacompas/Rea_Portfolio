@@ -315,7 +315,10 @@ section {
 
 .btn--primary {
   background: var(--berry);
-  color: var(--cream);
+  /* --berry is a fixed brand color, not theme-reactive, so its text
+     stays a fixed white (--paper) instead of --cream, which flips to
+     near-black in light theme and would go unreadable here. */
+  color: var(--paper);
 }
 .btn--primary:hover {
   background: var(--berry-dark);
@@ -339,7 +342,7 @@ section {
 .btn--outline:hover {
   background: var(--berry);
   border-color: var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
 }
 
 .btn--full {
@@ -434,17 +437,17 @@ section {
 
 .nav__link--cta {
   background: var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
   padding: 0.6rem 1.2rem;
   border-radius: var(--radius-sm);
   border-bottom: none;
 }
 .nav__link--cta:hover {
   background: var(--berry-dark);
-  color: var(--cream);
+  color: var(--paper);
 }
 .nav__link--cta.is-current {
-  color: var(--cream);
+  color: var(--paper);
 }
 
 /* Hamburger toggle — hidden on desktop */
@@ -580,7 +583,7 @@ section {
    scrollspy pass in home.js. */
 .side-dock__link.is-current {
   background: var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
 }
 
 @media (min-width: 1700px) {
@@ -1107,7 +1110,7 @@ section {
 .work-card__links button:hover {
   background: var(--berry);
   border-color: var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
   transform: translateY(-2px);
 }
 
@@ -1118,6 +1121,8 @@ section {
 .work-card__btn--primary {
   background: var(--berry);
   border-color: var(--berry);
+  color: var(--paper); /* always filled with berry, so it needs its own
+    fixed-white text instead of inheriting --cream from .work-card__links a */
 }
 
 .work-card__btn--primary:hover {
@@ -1419,6 +1424,7 @@ section {
 .contact__social a:hover {
   background: var(--berry);
   border-color: var(--berry);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
   transform: translateY(-3px);
 }
 
@@ -1464,7 +1470,7 @@ section {
 .hero__contact-icons a:hover {
   background: var(--berry);
   border-color: var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
   transform: translateY(-3px);
 }
 
@@ -1595,7 +1601,7 @@ section {
   border-radius: 50%;
   border: none;
   background: linear-gradient(155deg, var(--berry), var(--berry-dark));
-  color: var(--cream);
+  color: var(--paper); /* fixed berry gradient — see .btn--primary comment */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1665,7 +1671,7 @@ section {
   gap: 0.6rem;
   padding: 1.1rem 1.2rem;
   background: linear-gradient(135deg, var(--berry), var(--berry-dark));
-  color: var(--cream);
+  color: var(--paper); /* fixed berry gradient — see .btn--primary comment */
 }
 
 .chatbot__header-icon {
@@ -1755,7 +1761,7 @@ section {
 
 .chatbot__message--user {
   background: var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
   align-self: flex-end;
   border-bottom-right-radius: 3px;
 }
@@ -1785,7 +1791,7 @@ section {
 .chatbot__topic:focus-visible {
   background: var(--berry);
   border-color: var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
   transform: translateY(-2px);
 }
 
@@ -1870,6 +1876,7 @@ section {
 .work-modal__close:hover {
   background: var(--berry);
   border-color: var(--berry);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
 }
 
 .work-modal__close .icon {
@@ -1924,7 +1931,11 @@ section {
   border: none;
   border-radius: 50%;
   background: rgba(11, 12, 16, 0.55);
-  color: var(--cream);
+  /* This is a fixed dark overlay sitting on top of the screenshot
+     image, not the page background, so its arrow icon needs a fixed
+     white too — --cream flips dark in light theme and would vanish
+     against this same dark circle. */
+  color: var(--paper);
   cursor: pointer;
   transition: background 0.15s var(--ease);
 }
@@ -2047,7 +2058,7 @@ section {
 
 .work-modal__links a.work-card__btn--primary {
   border: 1px solid var(--berry);
-  color: var(--cream);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
 }
 
 .work-modal__links a:not(.work-card__btn--primary) {
@@ -2059,6 +2070,7 @@ section {
 .work-modal__links a:not(.work-card__btn--primary):hover {
   background: var(--berry);
   border-color: var(--berry);
+  color: var(--paper); /* fixed berry bg — see .btn--primary comment */
 }
 
 @media (max-width: 480px) {
