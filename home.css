@@ -57,10 +57,12 @@
 
 /* =============================================================
    LIGHT THEME
-   The site is dark by default (see --plum-deep/--cream/--gold above).
-   Toggling data-theme="light" on <html> (see the switch in the nav and
-   the logic in home.js) re-points just those three role tokens — plus
-   the two RGB tints — to their light-mode values. Brand colors
+   The tokens in the bare :root block above are the dark-mode values.
+   The site now ships with data-theme="light" set on <html> by default
+   (see home.html), which activates this block instead. Toggling the
+   switch in the nav (see the logic in home.js) adds/removes that same
+   attribute, re-pointing just those three role tokens — plus the two
+   RGB tints — between the two sets of values. Brand colors
    (--plum, --berry, --berry-dark, --star-gold) and the already-light
    tokens (--lavender, --ink, --ink-soft, --paper) stay the same in
    both themes on purpose, so buttons, links, and the review cards
