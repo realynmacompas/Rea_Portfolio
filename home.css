@@ -55,9 +55,45 @@
   /* Shape */
   --radius-sm: 6px;
   --radius-md: 14px;
+  --radius-lg: 20px; /* the handful of rounder cards (reviews, chatbot panel) —
+                        was 22px/20px, two near-identical one-off values */
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Type scale — consolidates ~27 one-off font-size values that had
+     drifted a little apart over many separate edits despite serving
+     the same visual role (small label text landed anywhere from
+     0.72rem to 0.92rem depending which component it was written for).
+     Genuinely different hierarchy levels — the hero name, section
+     headings, the hero tagline — keep their own clamp()-based sizes
+     right where they're declared, since those differences are
+     deliberate, not drift. */
+  --text-2xs: 0.72rem;  /* tiniest tag/pill text: skill chips, work-card/modal meta tags */
+  --text-xs:  0.78rem;  /* small widget-internal labels: tech-stack layer labels, modal label, chatbot sub-text, footer copyright */
+  --text-sm:  0.85rem;  /* secondary text: kicker labels, form field labels, nav/footer links, card descriptions, button text */
+  --text-base: 0.95rem; /* default body copy — already the global <p> size */
+  --text-md:  1rem;     /* larger body text: form inputs, modal section copy */
+  --text-lg:  1.2rem;   /* card/modal titles */
+  --text-xl:  1.5rem;   /* nav logo, work-modal title */
+
+  /* Border scale — one set of hairline-border opacities instead of 9
+     near-duplicate values (0.12 through 0.35) used for the same
+     rgba(197,198,199,...) gray border across different components.
+     Borders built from --surface-rgb instead (theme-reactive, used on
+     form fields and icon-circle links) are a separate, intentional
+     system and aren't part of this scale. */
+  --border-subtle: rgba(197, 198, 199, 0.14);  /* quiet dividers and card/panel borders */
+  --border-default: rgba(197, 198, 199, 0.25); /* default interactive borders: buttons, close icons */
+  --border-strong: rgba(197, 198, 199, 0.35);  /* emphasized/hover borders */
+
+  /* Icon scale — five sizes instead of 8 near-duplicate pixel values
+     for icons playing the same role across different components. */
+  --icon-xs: 16px;  /* chatbot avatar/close icons */
+  --icon-sm: 18px;  /* theme toggle, tech-stack chip logos, modal close */
+  --icon-md: 20px;  /* modal gallery nav arrows */
+  --icon-lg: 26px;  /* nav/social/contact icons, side-dock, chatbot toggle */
+  --icon-xl: 30px;  /* standalone scroll-cue chevron */
 }
 
 /* =============================================================
@@ -97,9 +133,15 @@ html {
      a few other fixed-px elements are sized explicitly further down,
      in step with this each time). Now below the 16px default on
      purpose — the page was still reading as oversized at 100% zoom
-     with just the spacing/type scale pulled back; 14px keeps body
-     text readable while visibly shrinking everything a little more. */
-  font-size: 14px;
+     with just the spacing/type scale pulled back; 14px kept body
+     text readable while visibly shrinking everything a little more.
+     Nudged back up to 16px (the plain browser default) across two
+     later "make it a bit bigger overall" requests — since nearly every
+     font-size and spacing value on the site is in rem, this one change
+     scales type and spacing everywhere at once; the fixed-px icon
+     sizes and icon-button circles further down are bumped by the same
+     proportion to stay in step. */
+  font-size: 16px;
   scroll-behavior: smooth;
 }
 
@@ -136,7 +178,7 @@ p {
   /* Slightly smaller default body copy size (site-wide nudge down);
      anything that needs its own size sets font-size explicitly further
      down and overrides this. */
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 ul {
@@ -208,7 +250,7 @@ textarea:focus-visible {
 .section-eyebrow {
   display: block;
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -255,7 +297,7 @@ section {
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.87rem;
+  font-size: var(--text-sm);
   border: 2px solid transparent;
   cursor: pointer;
   transition: transform 0.15s var(--ease), background 0.15s var(--ease), border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
@@ -332,7 +374,7 @@ section {
   z-index: 100;
   background: rgba(var(--overlay-rgb), 0.75);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(197, 198, 199, 0.12);
+  border-bottom: 1px solid var(--border-subtle);
   transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
   /* Horizontal inset lives here now, not on .nav__inner below — see
      that rule's comment for why. */
@@ -355,7 +397,7 @@ section {
 
 .nav__logo {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--cream);
 }
@@ -372,7 +414,7 @@ section {
 .nav__link {
   position: relative;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   color: var(--gold);
   padding-bottom: 2px;
   border-bottom: 2px solid transparent;
@@ -435,11 +477,11 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   margin-left: var(--space-sm);
   border-radius: 50%;
-  border: 1px solid rgba(197, 198, 199, 0.3);
+  border: 1px solid var(--border-strong);
   background: transparent;
   color: var(--gold);
   cursor: pointer;
@@ -453,8 +495,8 @@ section {
 }
 
 .theme-toggle__icon {
-  width: 16px;
-  height: 16px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
 }
 
 .theme-toggle__icon--moon {
@@ -503,14 +545,14 @@ section {
   background: rgba(var(--overlay-rgb), 0.75);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(197, 198, 199, 0.14);
+  border: 1px solid var(--border-subtle);
   box-shadow: 0 8px 24px rgba(11, 12, 16, 0.3);
 }
 
 .side-dock__link {
   position: relative;
-  width: 45px;
-  height: 45px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -524,8 +566,8 @@ section {
    instead of several slightly different sizes — kept in step with
    those two as they've each been sized down over time. */
 .side-dock__link .icon {
-  width: 23px;
-  height: 23px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 
 .side-dock__link:hover {
@@ -606,10 +648,10 @@ section {
   gap: 0.45rem;
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid rgba(197, 198, 199, 0.3);
+  border: 1px solid var(--border-strong);
   background: rgba(var(--surface-rgb), 0.05);
   color: var(--cream);
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   margin-bottom: var(--space-md);
 }
@@ -639,7 +681,7 @@ section {
 .hero__eyebrow {
   color: var(--gold);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   letter-spacing: 0.02em;
   margin-bottom: var(--space-sm);
 }
@@ -729,8 +771,8 @@ section {
 }
 
 .hero__scroll-cue .icon {
-  width: 26px;
-  height: 26px;
+  width: var(--icon-xl);
+  height: var(--icon-xl);
 }
 
 @keyframes bounce {
@@ -764,7 +806,7 @@ section {
 }
 
 .hero__skills-eyebrow {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -783,7 +825,7 @@ section {
   --layer-accent: var(--berry);
   position: relative;
   background: rgba(var(--surface-rgb), 0.04);
-  border: 1px solid rgba(197, 198, 199, 0.14);
+  border: 1px solid var(--border-subtle);
   border-left: 3px solid var(--layer-accent);
   border-radius: 10px;
   padding: 0.95rem 1.2rem;
@@ -818,13 +860,13 @@ section {
 
 .hero__skills-layer__index {
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--layer-accent);
 }
 
 .hero__skills-layer__label {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--cream);
@@ -841,18 +883,18 @@ section {
   align-items: center;
   gap: 0.35rem;
   background: rgba(var(--overlay-rgb), 0.35);
-  border: 1px solid rgba(197, 198, 199, 0.16);
+  border: 1px solid var(--border-subtle);
   border-radius: 999px;
   padding: 0.3rem 0.65rem 0.3rem 0.4rem;
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   color: var(--cream);
   white-space: nowrap;
 }
 
 .hero__skills-chip .icon {
-  width: 15px;
-  height: 15px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
   flex-shrink: 0;
 }
 
@@ -884,7 +926,7 @@ section {
   background: var(--ink);
   color: var(--cream);
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -969,13 +1011,13 @@ section {
   background: rgba(var(--surface-rgb), 0.04);
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid rgba(197, 198, 199, 0.15);
+  border: 1px solid var(--border-subtle);
 }
 
 .work-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-  border-color: rgba(197, 198, 199, 0.3);
+  border-color: var(--border-strong);
 }
 
 .work-card__media {
@@ -1006,13 +1048,13 @@ section {
 }
 
 .work-card__title {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 500;
   margin-bottom: 0.75rem;
 }
 
 .work-card__desc {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--gold);
   max-width: none;
   margin-bottom: 0.5rem;
@@ -1025,7 +1067,7 @@ section {
 }
 
 .work-card__meta span {
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-weight: 700;
   color: var(--plum);
   background: var(--lavender);
@@ -1049,11 +1091,11 @@ section {
   display: inline-flex;
   align-items: center;
   font: inherit;
-  font-size: 0.76rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--cream);
   background: rgba(var(--surface-rgb), 0.08);
-  border: 1px solid rgba(197, 198, 199, 0.25);
+  border: 1px solid var(--border-default);
   padding: 0.45rem 0.9rem;
   border-radius: 50px;
   cursor: pointer;
@@ -1110,10 +1152,11 @@ section {
   background: #FFFFFF; /* fallback for browsers without color-mix() */
   background: color-mix(in srgb, var(--paper) 96%, var(--plum) 4%);
   border: 1px solid transparent;
-  /* Rounder than the site's usual --radius-md (14px) — kept local to
-     this component rather than changing that shared token, to match
-     the softer, more pillowy card shape in the reference. */
-  border-radius: 22px;
+  /* Rounder than the site's usual --radius-md (14px), to match the
+     softer, more pillowy card shape in the reference — shares
+     --radius-lg with the chatbot panel below instead of its own
+     one-off number now that both exist for the same reason. */
+  border-radius: var(--radius-lg);
   padding: 2.1rem;
   color: var(--ink);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
@@ -1143,7 +1186,7 @@ section {
 }
 
 .review-card__date {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   color: var(--ink-soft);
 }
 
@@ -1164,7 +1207,7 @@ section {
   padding-top: var(--space-md);
   font-style: normal;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--berry);
 }
 
@@ -1272,7 +1315,7 @@ section {
   background: rgba(var(--surface-rgb), 0.08);
   color: var(--cream);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-md);
   resize: vertical;
   transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
 }
@@ -1284,7 +1327,7 @@ section {
    color set above, same as the other fields. */
 .review-form select:required:invalid,
 .review-form select option[value=""] {
-  color: #9A9B9D;
+  color: var(--gold); /* theme-reactive muted gray, not a one-off literal */
 }
 
 .review-form input:focus,
@@ -1296,14 +1339,14 @@ section {
 
 .review-form input::placeholder,
 .review-form textarea::placeholder {
-  color: #9A9B9D;
+  color: var(--gold); /* theme-reactive muted gray, not a one-off literal */
 }
 
 /* Status line under the review form ("submitted, pending approval" /
    error), same treatment as .contact__status below. */
 .review-form__status {
   min-height: 1.2rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--gold);
   margin-top: 0.2rem;
 }
@@ -1345,7 +1388,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   color: var(--gold);
 }
 
@@ -1359,8 +1402,8 @@ section {
   position: relative; /* anchors the [data-tooltip] popup — see ICON TOOLTIPS */
   /* Kept in sync with .hero__contact-icons a above (same four icons,
      same circle/border/icon size) — see the comment there. */
-  width: 41px;
-  height: 41px;
+  width: 47px;
+  height: 47px;
   border-radius: 50%;
   border: 1px solid rgba(var(--surface-rgb), 0.3);
   display: flex;
@@ -1370,8 +1413,8 @@ section {
   transition: background 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.15s var(--ease);
 }
 .contact__social a .icon {
-  width: 23px;
-  height: 23px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 .contact__social a:hover {
   background: var(--berry);
@@ -1402,8 +1445,8 @@ section {
      muted accent under the hero's bold CTA buttons) vs cream in the
      footer, where there's nothing brighter above it competing for
      attention. */
-  width: 41px;
-  height: 41px;
+  width: 47px;
+  height: 47px;
   border-radius: 50%;
   border: 1px solid rgba(var(--surface-rgb), 0.3);
   color: var(--gold);
@@ -1414,8 +1457,8 @@ section {
 }
 
 .hero__contact-icons a .icon {
-  width: 23px;
-  height: 23px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 
 .hero__contact-icons a:hover {
@@ -1438,7 +1481,7 @@ section {
 }
 
 .field label {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--gold);
 }
@@ -1467,7 +1510,7 @@ section {
 
 .contact__status {
   min-height: 1.2rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--gold);
   margin-top: 0.2rem;
 }
@@ -1497,7 +1540,7 @@ section {
 
 .footer__tagline {
   margin-top: 0.4rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--gold);
   max-width: none;
 }
@@ -1511,7 +1554,7 @@ section {
 }
 
 .footer__links a {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--gold);
   transition: color 0.15s var(--ease);
@@ -1522,7 +1565,7 @@ section {
 
 .footer__copyright {
   margin-top: var(--space-lg);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   color: rgba(197, 198, 199, 0.6);
   max-width: none;
 }
@@ -1547,8 +1590,8 @@ section {
 }
 
 .chatbot__toggle {
-  width: 52px;
-  height: 52px;
+  width: 59px;
+  height: 59px;
   border-radius: 50%;
   border: none;
   background: linear-gradient(155deg, var(--berry), var(--berry-dark));
@@ -1565,8 +1608,8 @@ section {
 }
 
 .chatbot__toggle .icon {
-  width: 22px;
-  height: 22px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 
 .chatbot__toggle.is-visible {
@@ -1594,8 +1637,8 @@ section {
   display: flex;
   flex-direction: column;
   background: rgba(var(--overlay-rgb), 0.98);
-  border: 1px solid rgba(197, 198, 199, 0.18);
-  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
@@ -1627,8 +1670,8 @@ section {
 
 .chatbot__header-icon {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   /* Literal white, not rgba(var(--surface-rgb), X) — this sits on the
      chatbot header's fixed berry gradient, which doesn't change with
@@ -1641,8 +1684,8 @@ section {
 }
 
 .chatbot__header-icon .icon {
-  width: 13px;
-  height: 13px;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
 }
 
 .chatbot__header-text {
@@ -1655,11 +1698,11 @@ section {
 .chatbot__header-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.08rem;
+  font-size: var(--text-md);
 }
 
 .chatbot__header-sub {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -1682,8 +1725,8 @@ section {
 }
 
 .chatbot__close .icon {
-  width: 14px;
-  height: 14px;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
 }
 
 .chatbot__messages {
@@ -1698,7 +1741,7 @@ section {
 .chatbot__message {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md); /* 14px — same value, now via the shared token */
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   line-height: 1.5;
   max-width: 88%;
 }
@@ -1722,17 +1765,17 @@ section {
   flex-wrap: wrap;
   gap: 0.6rem;
   padding: 0.95rem 1.1rem 1.1rem;
-  border-top: 1px solid rgba(197, 198, 199, 0.14);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .chatbot__topic {
   background: transparent;
-  border: 1px solid rgba(197, 198, 199, 0.35);
+  border: 1px solid var(--border-strong);
   color: var(--gold);
   padding: 0.5rem 1.05rem;
   border-radius: 999px;
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.15s var(--ease);
@@ -1800,7 +1843,7 @@ section {
   display: flex;
   flex-direction: column;
   background: rgba(var(--overlay-rgb), 0.98);
-  border: 1px solid rgba(197, 198, 199, 0.18);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
   padding: var(--space-lg) var(--space-md) var(--space-md);
@@ -1811,12 +1854,12 @@ section {
   position: absolute;
   top: var(--space-sm);
   right: var(--space-sm);
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(197, 198, 199, 0.25);
+  border: 1px solid var(--border-default);
   border-radius: 50%;
   background: rgba(var(--surface-rgb), 0.08);
   color: var(--cream);
@@ -1830,12 +1873,12 @@ section {
 }
 
 .work-modal__close .icon {
-  width: 16px;
-  height: 16px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
 }
 
 .work-modal__title {
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 500;
   margin-bottom: var(--space-md);
   padding-right: var(--space-lg);
@@ -1873,8 +1916,8 @@ section {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1891,8 +1934,8 @@ section {
 }
 
 .work-modal__gallery-nav .icon {
-  width: 18px;
-  height: 18px;
+  width: var(--icon-md);
+  height: var(--icon-md);
 }
 
 .work-modal__gallery-nav--prev {
@@ -1943,7 +1986,7 @@ section {
 
 .work-modal__label {
   display: block;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1959,7 +2002,7 @@ section {
 }
 
 .work-modal__tags span {
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-weight: 700;
   color: var(--plum);
   background: var(--lavender);
@@ -1968,14 +2011,14 @@ section {
 }
 
 .work-modal__section-title {
-  font-size: 1rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--cream);
   margin-bottom: 0.5rem;
 }
 
 .work-modal__desc {
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--gold);
   margin-bottom: var(--space-md);
@@ -1990,7 +2033,7 @@ section {
 .work-modal__links a {
   display: inline-flex;
   align-items: center;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   padding: 0.55rem 1.1rem;
   border-radius: 50px;
@@ -2008,7 +2051,7 @@ section {
 }
 
 .work-modal__links a:not(.work-card__btn--primary) {
-  border: 1px solid rgba(197, 198, 199, 0.25);
+  border: 1px solid var(--border-default);
   background: rgba(var(--surface-rgb), 0.08);
   color: var(--cream);
 }
@@ -2069,7 +2112,7 @@ section {
     transform: translateY(-120%);
     opacity: 0;
     transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
-    border-bottom: 1px solid rgba(197, 198, 199, 0.12);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .nav__links.is-open {
