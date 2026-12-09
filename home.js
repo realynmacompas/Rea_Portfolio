@@ -36,10 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* -----------------------------------------------------------
      1b. THEME TOGGLE (dark / light)
-     The site defaults to light (data-theme="light" is set directly on
-     <html> in home.html). Clicking the switch adds/removes that same
-     attribute, which is all the CSS needs — the color tokens and the
-     two RGB tints in :root flip
+     The site defaults to dark (see :root in home.css). Clicking the
+     switch adds/removes data-theme="light" on <html>, which is all the
+     CSS needs — the color tokens and the two RGB tints in :root flip
      to their light-mode values automatically, and .site-bg/.dust-canvas
      fade out since the animated fog is designed around the dark
      palette. The choice is remembered in localStorage so it sticks on
