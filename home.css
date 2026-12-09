@@ -9,7 +9,11 @@
      and glows all still read as one deliberate family rather than
      random extra colors. */
   --plum: #6F2243;        /* Electric Purple — headings, nav, primary brand color */
-  --plum-deep: #0B0C10;   /* Deep Indigo — hero/footer dark surfaces */
+  --plum-deep: #202127;   /* Deep Indigo, lightened from near-black (#0B0C10) just
+                             enough for the low-opacity gray borders used throughout
+                             the dark theme (rgba(197,198,199,...)) to stay visible,
+                             without going so light it reads as washed-out gray —
+                             hero/footer dark surfaces */
   --lavender: #C5C6C7;    /* Soft Gray — card & section backgrounds on light bg */
   --cream: #F5F5F6;       /* near-white tint of Soft Gray — base page background */
   --berry: #6F2243;       /* Electric Purple — CTAs, highlights */
@@ -31,7 +35,8 @@
      --overlay-rgb: the base for solid-ish translucent panels like the
      nav bar, side dock, and chatbot panel (dark-on-page by default). */
   --surface-rgb: 255, 255, 255;
-  --overlay-rgb: 11, 12, 16;
+  --overlay-rgb: 32, 33, 39; /* matches --plum-deep above, so nav/side-dock/chatbot
+                                panels blend with the page instead of looking darker */
 
   /* Type */
   --font-display: 'Fraunces', serif;
@@ -57,10 +62,12 @@
 
 /* =============================================================
    LIGHT THEME
-   The site is dark by default (see --plum-deep/--cream/--gold above).
-   Toggling data-theme="light" on <html> (see the switch in the nav and
-   the logic in home.js) re-points just those three role tokens — plus
-   the two RGB tints — to their light-mode values. Brand colors
+   The tokens in the bare :root block above are the dark-mode values.
+   The site now ships with data-theme="light" set on <html> by default
+   (see home.html), which activates this block instead. Toggling the
+   switch in the nav (see the logic in home.js) adds/removes that same
+   attribute, re-pointing just those three role tokens — plus the two
+   RGB tints — between the two sets of values. Brand colors
    (--plum, --berry, --berry-dark, --star-gold) and the already-light
    tokens (--lavender, --ink, --ink-soft, --paper) stay the same in
    both themes on purpose, so buttons, links, and the review cards
@@ -538,47 +545,6 @@ section {
   .side-dock {
     display: flex;
   }
-}
-
-/* =============================================================
-   SITE-WIDE BACKGROUND
-   A single fixed layer sits behind the entire page (z-index: -1), so
-   every section shares one continuous backdrop instead of each section
-   carrying its own background. home.js mounts an animated Vanta.js FOG
-   effect (Three.js/WebGL) into this element, recolored to the site's
-   own plum/berry palette instead of Vanta's default green. The
-   background color below is the fallback: it's what shows before the
-   animation library finishes loading, and what stays if it fails to
-   load or the visitor has "reduce motion" turned on (home.js skips
-   starting the animation in that case).
-============================================================= */
-.site-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--plum-deep);
-  overflow: hidden;
-  transition: opacity 0.3s var(--ease);
-}
-
-/* Drifting dust specks, painted just above the fog (same z-index, later
-   in the HTML so it layers on top) and below all real page content. */
-.dust-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease);
-}
-
-/* The animated fog + dust are designed around the dark palette (a
-   misty berry/plum haze on near-black) and would just read as a muddy
-   smear over a light page, so both are simply hidden in light mode —
-   the plain --plum-deep background color (now a soft off-white) shows
-   in their place instead of trying to recolor a WebGL effect live. */
-[data-theme='light'] .site-bg,
-[data-theme='light'] .dust-canvas {
-  opacity: 0;
 }
 
 /* =============================================================

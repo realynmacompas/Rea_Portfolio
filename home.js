@@ -36,12 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* -----------------------------------------------------------
      1b. THEME TOGGLE (dark / light)
-     The site defaults to dark (see :root in home.css). Clicking the
-     switch adds/removes data-theme="light" on <html>, which is all the
-     CSS needs — the color tokens and the two RGB tints in :root flip
-     to their light-mode values automatically, and .site-bg/.dust-canvas
-     fade out since the animated fog is designed around the dark
-     palette. The choice is remembered in localStorage so it sticks on
+     The site defaults to light (data-theme="light" is set directly on
+     <html> in home.html). Clicking the switch adds/removes that same
+     attribute, which is all the CSS needs — the color tokens and the
+     two RGB tints in :root flip to their light-mode values
+     automatically. The choice is remembered in localStorage so it sticks on
      the next visit (a tiny inline script in <head> already applies it
      before first paint, so there's no flash of the wrong theme).
   ----------------------------------------------------------- */
@@ -732,116 +731,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* -----------------------------------------------------------
-     8. ANIMATED BACKGROUND (VANTA.JS FOG)
-     Mounts a moving WebGL "fog" effect into #siteBg, recolored to the
-     site's own plum/berry palette (see :root in home.css) instead of
-     Vanta's default green. three.min.js and vanta.fog.min.js are
-     loaded from CDN in home.html, after the page content, so this only
-     runs once both are available — if either is blocked (offline, ad
-     blocker, slow connection), #siteBg just keeps the plain
-     --plum-deep background set in CSS instead of erroring.
-     Skipped when the visitor has "reduce motion" turned on, same as
-     every other animation on this page.
-  ----------------------------------------------------------- */
-  const siteBg = document.getElementById('siteBg');
-  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  if (siteBg && !reduceMotionQuery.matches && window.THREE && window.VANTA && window.VANTA.FOG) {
-    window.VANTA.FOG({
-      el: siteBg,
-      mouseControls: true,
-      touchControls: true,
-      gyroControls: false,
-      minHeight: 200,
-      minWidth: 200,
-      scale: 2,
-      scaleMobile: 4,
-      highlightColor: 0x6f2243, // --berry / --plum (Electric Purple)
-      midtoneColor: 0x4e1a30,   // --berry-dark
-      lowlightColor: 0x270d18,  // darker still, blending toward the base
-      baseColor: 0x0b0c10,      // --plum-deep (Deep Indigo)
-      blurFactor: 0.85,
-      speed: 1.4,
-      zoom: 0.6
-    });
-  }
-
-  /* -----------------------------------------------------------
-     9. DRIFTING DUST PARTICLES
-     Small specks that float slowly across #dustCanvas and twinkle,
-     layered on top of the Vanta fog for the same depth the reference
-     site has. Plain canvas 2D (no WebGL, no extra library) — cheap
-     enough to run alongside the fog without competing for GPU time.
-     Skipped when the visitor has "reduce motion" turned on.
-  ----------------------------------------------------------- */
-  const dustCanvas = document.getElementById('dustCanvas');
-
-  if (dustCanvas && !reduceMotionQuery.matches) {
-    const ctx = dustCanvas.getContext('2d');
-    let dpr = Math.min(window.devicePixelRatio || 1, 2); // cap for perf on hi-dpi screens
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let particles = [];
-
-    // Roughly one speck per 9000px² of screen, kept within a sane range
-    // so very large or very small viewports don't over/under-populate it.
-    const particleCount = () => Math.round(Math.min(120, Math.max(40, (width * height) / 9000)));
-
-    const makeParticle = () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 1.3 + 0.4,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      baseAlpha: Math.random() * 0.5 + 0.25,
-      twinkleSpeed: Math.random() * 0.015 + 0.005,
-      twinklePhase: Math.random() * Math.PI * 2
-    });
-
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dustCanvas.width = width * dpr;
-      dustCanvas.height = height * dpr;
-      dustCanvas.style.width = `${width}px`;
-      dustCanvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = Array.from({ length: particleCount() }, makeParticle);
-    };
-
-    let frame = 0;
-    const draw = () => {
-      frame++;
-      ctx.clearRect(0, 0, width, height);
-
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Wrap around the edges instead of despawning, so the same
-        // handful of specks just keep drifting through indefinitely.
-        if (p.x < -5) p.x = width + 5;
-        if (p.x > width + 5) p.x = -5;
-        if (p.y < -5) p.y = height + 5;
-        if (p.y > height + 5) p.y = -5;
-
-        const twinkle = 0.6 + 0.4 * Math.sin(frame * p.twinkleSpeed + p.twinklePhase);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha * twinkle})`;
-        ctx.fill();
-      });
-
-      requestAnimationFrame(draw);
-    };
-
-    resize();
-    window.addEventListener('resize', resize);
-    requestAnimationFrame(draw);
-  }
-
-  /* -----------------------------------------------------------
-     10. COPY EMAIL/PHONE INSTEAD OF NAVIGATING (DESKTOP)
+     8. COPY EMAIL/PHONE INSTEAD OF NAVIGATING (DESKTOP)
      mailto:/tel: links are genuinely useful on a phone — they open
      the Mail or Phone app. On a desktop/laptop, clicking one either
      does nothing or launches whatever the OS's default mail client

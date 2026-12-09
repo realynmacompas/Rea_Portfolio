@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rea-Lyn Macompas — Web Developer</title>
   <link rel="icon" type="image/x-icon" href="M.png">
 
-  <!-- Applies a saved light-theme choice (if any) to <html> before the
+  <!-- Applies a saved dark-theme choice (if any) to <html> before the
        stylesheet below paints anything, so returning visitors who picked
-       light mode never see a flash of the dark default first. Site
-       defaults to dark unless the visitor has explicitly toggled it. -->
+       dark mode never see a flash of the light default first. Site
+       defaults to light (data-theme="light" is set on <html> above)
+       unless the visitor has explicitly toggled it to dark. -->
   <script>
     (function () {
       try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.removeAttribute('data-theme');
         }
       } catch (e) {}
     })();
@@ -33,18 +34,6 @@
   <link rel="stylesheet" href="home.css" />
 </head>
 <body>
-
-  <!-- Fixed full-page animated background (Vanta.js FOG, see home.js), sits
-       behind every section so the whole site shares one continuous, moving
-       backdrop instead of each section having its own separate background.
-       The background color set in CSS is what shows before the animation
-       library finishes loading, and what stays if it fails to load. -->
-  <div class="site-bg" id="siteBg" aria-hidden="true"></div>
-
-  <!-- Drifting "dust" specks layered on top of the fog (see home.js,
-       section 9) — small points that slowly float and twinkle, plain
-       canvas 2D so it stays light instead of a second WebGL scene. -->
-  <canvas class="dust-canvas" id="dustCanvas" aria-hidden="true"></canvas>
 
   <!-- Fixed thin bar across the very top, filled by JS to show scroll progress -->
   <div class="progress-bar" id="progressBar"></div>
@@ -66,7 +55,7 @@
       <!-- Dark/light theme switch — always visible (not inside the
            collapsing .nav__links panel) so it's reachable on mobile too.
            Two icons are swapped via CSS based on the current theme. -->
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">
         <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 3v1M12 20v1M4.2 4.2l.7 .7M19.1 19.1l.7 .7M3 12h1M20 12h1M4.2 19.8l.7 -.7M19.1 4.9l.7 -.7" />
@@ -150,8 +139,8 @@
           </svg>
 
           <p class="hero__tagline">
-            I’m Rea-Lyn, an Information Technology student focused on software development,
-            responsive web design, and building practical digital solutions.</p>
+            I’m Rea-Lyn, an IT graduate who works across the stack — from
+            responsive front-end interfaces to the databases and APIs behind them.</p>
           <div class="hero__actions">
             <a href="#works" class="btn btn--primary">See my work</a>
             <a href="#" class="btn btn--ghost" download>View resume</a>
@@ -434,7 +423,7 @@
       <div class="section-head section-head--light reveal">
         <span class="section-eyebrow">Testimonials</span>
         <h2 class="section-title section-title--light">
-          We care about our customer experience, too
+          Feedback from people I've worked with
         </h2>
       </div>
 
@@ -532,9 +521,8 @@
         <span class="section-eyebrow">Get In Touch</span>
         <h2 class="section-title section-title--light">Contact me</h2>
         <p>
-          I'm available for collaborations, freelance projects, or
-          professional inquiries. Feel free to reach out — I'll respond as
-          soon as possible.
+          I'm open to full-time, part-time, and freelance work. Send a
+          message below and I'll get back to you.
         </p>
         <ul class="contact__details">
           <li>Block 8 Lot 16 Centennial De Calamba, Brgy. Looc, Calamba City, Laguna, 4027, Philippines</li>
@@ -701,13 +689,6 @@
 
     <p class="footer__copyright">&copy; <span id="year"></span> Rea-Lyn Macompas.</p>
   </footer>
-
-  <!-- Three.js + Vanta.js FOG power the animated site background (see
-       home.js, section 8). Loaded from CDN, after the page content, so a
-       slow or blocked connection never delays anything the visitor came to
-       read — the plain --plum-deep background shows until they're ready. -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
 
   <script src="home.js"></script>
 </body>
