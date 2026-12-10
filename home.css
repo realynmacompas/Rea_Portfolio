@@ -1216,6 +1216,20 @@ section {
   color: var(--berry);
 }
 
+/* Reviewer's email, shown just below their name — only present on
+   visitor-submitted reviews that came back from the sheet with one.
+   Inherits --berry from the <cite> it sits inside so it still reads
+   as part of the same name block, just quieter: regular weight, the
+   same small size as .review-card__date, and faded with opacity
+   instead of a separate color (keeps the card to its 3 colors). */
+.review-card__email {
+  display: block;
+  margin-top: 0.2rem;
+  font-weight: 400;
+  font-size: var(--text-xs);
+  opacity: 0.6;
+}
+
 /* Read-only star display used on review cards. Plain characters instead
    of SVGs — five short spans are simpler to generate from home.js than
    icon markup, and render consistently enough for this purpose. */

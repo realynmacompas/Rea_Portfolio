@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Paste the URL you get from deploying REVIEWS_SETUP.md's Apps Script
   // as a Web App. Left as a placeholder, submissions just fail quietly
   // (caught below) instead of breaking the page.
-  const REVIEWS_WEBHOOK_URL = 'PASTE_YOUR_REVIEWS_APPS_SCRIPT_URL_HERE';
+  const REVIEWS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxGHrcY4YesoYpQTVu4Vj6mmR03VplBX9AG4cl4tb5csiGp3SX-Z1k7Md5wAifBl3Z9Hg/exec';
 
   if (addReviewBtn && reviewForm && reviewsGrid) {
     addReviewBtn.addEventListener('click', () => {
@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${starsHtml}
             </div>
             <p>${escapeHtml(String(review.text))}</p>
-            <cite>${escapeHtml(citeText)}</cite>
+            <cite>${escapeHtml(citeText)}${review.email ? `<span class="review-card__email">${escapeHtml(String(review.email))}</span>` : ''}</cite>
           `;
           reviewsGrid.appendChild(card);
         });
